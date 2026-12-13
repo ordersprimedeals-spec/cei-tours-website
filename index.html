@@ -466,5 +466,392 @@ renderCards();
 setInterval(()=>changeSlide(1),5000);
 updateCount();
 </script>
+
+<!-- CEI TOURS - SUPABASE CUSTOMER AUTHENTICATION -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+#ceiAccountBtn {
+  border: 1px solid #174b96;
+  background: #174b96;
+  color: white;
+  border-radius: 9px;
+  padding: 9px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+#ceiAuthModal .modal { width: min(440px,100%); }
+#ceiAuthModal input {
+  width: 100%;
+  padding: 12px;
+  margin: 6px 0 12px;
+  border: 1px solid #dce5f1;
+  border-radius: 8px;
+  font: inherit;
+}
+#ceiAuthModal label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #10366c;
+}
+#ceiAuthMessage {
+  font-size: 13px;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+#ceiAuthMessage.error { color: #b42318; }
+#ceiAuthMessage.success { color: #16803c; }
+#ceiAuthModal .auth-secondary {
+  border: 0;
+  background: transparent;
+  color: #174b96;
+  padding: 12px 5px;
+  cursor: pointer;
+  font-weight: 700;
+}
+#ceiAuthModal .auth-user {
+  background: #f5f8fd;
+  border-radius: 9px;
+  padding: 13px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+</style>
+
+<script>
+(() => {
+  "use strict";
+
+  const SUPABASE_URL = "https://guvrbukoxxrhfwswatsi.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_9rcpGbRLE6kt7ZecO3gRWA_ZI0NU5z3";
+
+  if (!window.supabase) {
+    console.error("Supabase library could not be loaded.");
+    return;
+  }
+
+  const client = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  window.ceiSupabase = client;
+
+  let currentUser = null;
+  let authMode = "login";
+
+  // Add Account button to existing header
+  const headerActions = document.querySelector(".header-actions");
+
+  if (headerActions && !document.getElementById("ceiAccountBtn")) {
+    const accountButton = document.createElement("button");
+    accountButton.id = "ceiAccountBtn";
+    accountButton.textContent = "Account";
+    accountButton.onclick = openAuth;
+    headerActions.insertBefore(
+      accountButton,
+      headerActions.querySelector(".menu-btn")
+    );
+  }
+
+  // Create authentication window
+  const modal = document.createElement("div");
+  modal.id = "ceiAuthModal";
+  modal.className = "overlay";
+
+  modal.innerHTML = `
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="ceiAuthTitle">Customer Login</h2>
+        <button class="close" id="ceiAuthClose" type="button">✕</button>
+      </div>
+
+      <div id="ceiAuthFormArea">
+        <form id="ceiAuthForm">
+          <div id="ceiNameField" hidden>
+            <label for="ceiFullName">Full Name</label>
+            <input id="ceiFullName" type="text"
+              autocomplete="name" maxlength="100">
+          </div>
+
+          <div id="ceiPhoneField" hidden>
+            <label for="ceiPhone">Phone Number</label>
+            <input id="ceiPhone" type="tel"
+              autocomplete="tel" maxlength="30">
+          </div>
+
+          <label for="ceiEmail">Email Address</label>
+          <input id="ceiEmail" type="email"
+            autocomplete="email" required maxlength="254">
+
+          <label for="ceiPassword">Password</label>
+          <input id="ceiPassword" type="password"
+            autocomplete="current-password"
+            required minlength="8" maxlength="128">
+
+          <button class="modal-button" id="ceiAuthSubmit" type="submit">
+            Sign In
+          </button>
+        </form>
+
+        <button class="auth-secondary" id="ceiSwitchMode" type="button">
+          Create a new account
+        </button>
+
+        <button class="auth-secondary" id="ceiForgotPassword" type="button">
+          Forgot Password?
+        </button>
+
+        <p id="ceiAuthMessage" role="status" aria-live="polite"></p>
+      </div>
+
+      <div id="ceiLoggedInArea" hidden>
+        <div class="auth-user">
+          <strong>Signed in successfully</strong>
+          <p id="ceiUserEmail"></p>
+        </div>
+        <button class="modal-button" id="ceiLogout" type="button">
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </div>`;
+
+  document.body.appendChild(modal);
+
+  const el = id => document.getElementById(id);
+
+  function message(text, type = "") {
+    el("ceiAuthMessage").textContent = text;
+    el("ceiAuthMessage").className = type;
+  }
+
+  function setMode(mode) {
+    authMode = mode;
+    el("ceiAuthTitle").textContent =
+      mode === "register" ? "Create Customer Account" : "Customer Login";
+
+    el("ceiAuthSubmit").textContent =
+      mode === "register" ? "Create Account" : "Sign In";
+
+    el("ceiSwitchMode").textContent =
+      mode === "register"
+        ? "Already have an account? Sign In"
+        : "Create a new account";
+
+    el("ceiNameField").hidden = mode !== "register";
+    el("ceiPhoneField").hidden = mode !== "register";
+    el("ceiForgotPassword").hidden = mode === "register";
+
+    el("ceiPassword").autocomplete =
+      mode === "register" ? "new-password" : "current-password";
+
+    message("");
+  }
+
+  function openAuth() {
+    modal.classList.add("show");
+    updateAuthDisplay();
+  }
+
+  function closeAuth() {
+    modal.classList.remove("show");
+    message("");
+  }
+
+  function updateAuthDisplay() {
+    const loggedIn = !!currentUser;
+
+    el("ceiAuthFormArea").hidden = loggedIn;
+    el("ceiLoggedInArea").hidden = !loggedIn;
+
+    if (loggedIn) {
+      el("ceiAuthTitle").textContent = "My Account";
+      el("ceiUserEmail").textContent =
+        currentUser.email || "Customer account";
+    } else {
+      setMode("login");
+    }
+
+    const accountButton = el("ceiAccountBtn");
+    if (accountButton) {
+      accountButton.textContent = loggedIn ? "My Account" : "Account";
+    }
+  }
+
+  el("ceiAuthClose").addEventListener("click", closeAuth);
+
+  modal.addEventListener("click", event => {
+    if (event.target === modal) closeAuth();
+  });
+
+  el("ceiSwitchMode").addEventListener("click", () => {
+    setMode(authMode === "login" ? "register" : "login");
+  });
+
+  // Customer Registration and Login
+  el("ceiAuthForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const email = el("ceiEmail").value.trim();
+    const password = el("ceiPassword").value;
+    const submit = el("ceiAuthSubmit");
+
+    submit.disabled = true;
+    submit.textContent = "Please wait...";
+    message("");
+
+    try {
+      if (authMode === "register") {
+        const fullName = el("ceiFullName").value.trim();
+        const phone = el("ceiPhone").value.trim();
+
+        if (!fullName) {
+          throw new Error("Please enter your full name.");
+        }
+
+        if (!phone) {
+          throw new Error("Please enter your phone number.");
+        }
+
+        const { data, error } = await client.auth.signUp({
+          email,
+          password,
+          options: {
+            emailRedirectTo: window.location.origin +
+              window.location.pathname,
+            data: {
+              full_name: fullName,
+              phone: phone
+            }
+          }
+        });
+
+        if (error) throw error;
+
+        if (data.session) {
+          currentUser = data.user;
+          updateAuthDisplay();
+          message("Your account has been created successfully.", "success");
+        } else {
+          message(
+            "Registration received. Please check your email and confirm your account before signing in.",
+            "success"
+          );
+        }
+
+      } else {
+        const { data, error } = await client.auth.signInWithPassword({
+          email,
+          password
+        });
+
+        if (error) throw error;
+
+        currentUser = data.user;
+        updateAuthDisplay();
+        message("Login successful.", "success");
+      }
+
+    } catch (error) {
+      message(error.message || "Something went wrong. Please try again.", "error");
+    } finally {
+      submit.disabled = false;
+      submit.textContent =
+        authMode === "register" ? "Create Account" : "Sign In";
+    }
+  });
+
+  // Password reset email
+  el("ceiForgotPassword").addEventListener("click", async () => {
+    const email = el("ceiEmail").value.trim();
+
+    if (!email) {
+      message("Please enter your email address first.", "error");
+      return;
+    }
+
+    try {
+      const { error } = await client.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin + window.location.pathname
+      });
+
+      if (error) throw error;
+
+      message(
+        "If the email is registered, a password reset link will be sent.",
+        "success"
+      );
+    } catch (error) {
+      message(error.message, "error");
+    }
+  });
+
+  // Customer Logout
+  el("ceiLogout").addEventListener("click", async () => {
+    const button = el("ceiLogout");
+    button.disabled = true;
+
+    try {
+      const { error } = await client.auth.signOut();
+      if (error) throw error;
+
+      currentUser = null;
+      updateAuthDisplay();
+      message("You have signed out successfully.", "success");
+
+    } catch (error) {
+      message(error.message, "error");
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  // Restore existing login session
+  async function initialiseAuth() {
+    const { data, error } = await client.auth.getSession();
+
+    if (error) {
+      console.error("Session check failed:", error.message);
+      return;
+    }
+
+    currentUser = data.session?.user || null;
+    updateAuthDisplay();
+  }
+
+  client.auth.onAuthStateChange((_event, session) => {
+    currentUser = session?.user || null;
+    updateAuthDisplay();
+  });
+
+  // Connect existing My Bookings button to login
+  window.showBookings = function () {
+    if (!currentUser) {
+      openAuth();
+      message("Please sign in to access My Bookings.");
+      return;
+    }
+
+    openAuth();
+    el("ceiAuthTitle").textContent = "My Bookings";
+    el("ceiAuthFormArea").hidden = true;
+    el("ceiLoggedInArea").hidden = false;
+    el("ceiUserEmail").textContent =
+      "Signed in as " + (currentUser.email || "");
+
+    message(
+      "Your account is connected. Booking history will be displayed after the secure booking module is added.",
+      "success"
+    );
+  };
+
+  initialiseAuth();
+})();
+</script>
+<!-- END CEI TOURS AUTHENTICATION -->
+
 </body>
 </html>
