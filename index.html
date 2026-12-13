@@ -1,0 +1,470 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CEI Tours | Discover Sri Lanka</title>
+<meta name="description" content="Discover Sri Lanka with CEI Tours. Explore tours, book holidays and shop authentic Sri Lankan products.">
+
+<style>
+:root {
+  --blue:#174b96;
+  --dark:#10366c;
+  --light:#edf4ff;
+  --text:#24344b;
+  --muted:#718096;
+  --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;color:var(--text);background:#fff;line-height:1.6}
+button,a,select{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.container{width:min(1180px,94%);margin:auto}
+.topbar{background:var(--dark);color:white;text-align:center;padding:7px;font-size:12px}
+header{position:sticky;top:0;z-index:1000;background:white;box-shadow:0 3px 16px #102e5615}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font-size:25px;font-weight:900;color:var(--blue);letter-spacing:1px}
+.logo small{display:block;font-size:9px;letter-spacing:0;color:var(--muted);font-weight:500}
+.navlinks{display:flex;align-items:center;gap:20px;font-size:13px;font-weight:700}
+.navlinks a:hover{color:var(--blue)}
+.header-actions{display:flex;align-items:center;gap:9px}
+.header-btn{border:1px solid #dce5f1;border-radius:9px;background:white;padding:9px 11px;color:var(--blue);font-size:12px;font-weight:700}
+.count{background:#e8f0ff;border-radius:20px;padding:2px 6px}
+select{border:1px solid #dce5f1;border-radius:8px;padding:8px;color:var(--blue);background:white}
+.menu-btn{display:none;border:0;background:white;font-size:23px;color:var(--blue)}
+.hero{position:relative;background:var(--dark);color:white;overflow:hidden}
+.slide{display:none;min-height:490px;position:relative;align-items:center}
+.slide.active{display:flex}
+.slide img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
+.slide:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#071d3ddf,#071d3d55)}
+.hero-content{position:relative;z-index:2;width:min(1180px,94%);margin:auto;padding:70px 0}
+.hero-content h1{font-size:clamp(34px,5vw,58px);max-width:650px;line-height:1.12;margin:12px 0}
+.hero-content p{max-width:530px;color:#e5efff;margin-bottom:22px}
+.eyebrow{font-size:12px;letter-spacing:3px;font-weight:bold;color:#c7ddff}
+.primary-btn{background:#fff;color:var(--blue);border:0;border-radius:8px;padding:12px 20px;font-weight:800;display:inline-block}
+.slider-controls{position:absolute;z-index:5;bottom:22px;right:4%;display:flex;gap:8px}
+.slider-controls button{background:#ffffffdf;border:0;border-radius:50%;width:36px;height:36px;color:var(--blue)}
+.dots{position:absolute;bottom:32px;left:4%;z-index:5;display:flex;gap:7px}
+.dot{width:8px;height:8px;border-radius:50%;background:#ffffff80;border:0}
+.dot.active{width:24px;border-radius:8px;background:white}
+.booking-strip{position:relative;margin:-35px auto 35px;z-index:10;background:white;border-radius:14px;box-shadow:0 12px 35px #18385b20;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.booking-strip p{font-weight:800;color:var(--dark)}
+.booking-strip span{font-size:12px;color:var(--muted)}
+.section{padding:48px 0}
+.section-heading{text-align:center;margin-bottom:25px}
+.section-heading h2{font-size:30px;color:var(--dark)}
+.section-heading p{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:19px}
+.card{border:1px solid #e5ebf3;border-radius:13px;overflow:hidden;background:white;box-shadow:0 5px 18px #18385b0a}
+.card img{width:100%;height:175px;object-fit:cover;display:block}
+.card-body{padding:14px}
+.card h3{font-size:16px;color:var(--dark);margin-bottom:5px}
+.description{font-size:12px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.description.expanded{display:block}
+.see-more{border:0;background:none;color:var(--blue);font-size:12px;font-weight:700;margin-top:4px}
+.price{font-weight:800;color:var(--blue);margin:9px 0;font-size:14px}
+.card-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.action{border:1px solid #dce6f4;background:white;color:var(--blue);padding:8px 5px;border-radius:7px;font-size:11px;font-weight:700}
+.action.add{grid-column:1/-1;background:var(--blue);border-color:var(--blue);color:white}
+.soft-section{background:#f5f8fd}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.feature{padding:20px;background:white;border:1px solid #e7edf6;border-radius:12px;text-align:center}
+.feature strong{display:block;color:var(--dark);margin:6px}
+.feature span{font-size:12px;color:var(--muted)}
+footer{background:#10366c;color:white;padding:48px 0 18px}
+.footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+footer h3{font-size:15px;margin-bottom:12px}
+footer p,footer a{display:block;font-size:12px;color:#d4e2f6;margin:7px 0}
+footer a:hover{color:white;text-decoration:underline}
+.office{margin-top:12px;padding:12px;border:1px solid #ffffff30;border-radius:9px}
+.copyright{border-top:1px solid #ffffff30;margin-top:28px;padding-top:15px;text-align:center;font-size:11px;color:#d4e2f6}
+.socials{display:flex;gap:14px;margin-top:12px}
+.socials a{font-size:14px;font-weight:bold}
+.overlay{display:none;position:fixed;inset:0;background:#071a36a8;z-index:2000;justify-content:center;align-items:center;padding:15px}
+.overlay.show{display:flex}
+.modal{background:white;color:var(--text);width:min(520px,100%);max-height:85vh;overflow:auto;border-radius:14px;padding:22px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.modal-head h2{color:var(--dark);font-size:21px}
+.close{border:0;background:#edf3fc;color:var(--blue);border-radius:50%;width:32px;height:32px}
+.cart-choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cart-choice button{padding:17px;border:1px solid #dce6f4;background:#f5f8fd;border-radius:9px;color:var(--blue);font-weight:800}
+.cart-line{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #e7edf6;font-size:13px}
+.empty{padding:25px;text-align:center;color:var(--muted);font-size:13px}
+.modal-button{background:var(--blue);color:white;border:0;border-radius:8px;padding:11px 15px;font-weight:bold;width:100%;margin-top:12px}
+[dir="rtl"] body{text-align:right}
+@media(max-width:900px){
+ .navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:white;padding:18px;flex-direction:column;align-items:flex-start;box-shadow:0 8px 15px #0001}
+ .navlinks.open{display:flex}
+ .menu-btn{display:block}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .footer-grid{grid-template-columns:repeat(2,1fr)}
+ .features{grid-template-columns:repeat(2,1fr)}
+ .slide{min-height:440px}
+}
+@media(max-width:520px){
+ .logo{font-size:21px}
+ .logo small{font-size:8px}
+ .header-actions{gap:5px}
+ .header-btn{padding:8px 7px;font-size:10px}
+ .nav{gap:5px}
+ .booking-strip{align-items:flex-start;flex-direction:column;margin-top:-20px}
+ .footer-grid{grid-template-columns:1fr 1fr;gap:20px}
+ .card img{height:130px}
+ .card-body{padding:10px}
+ .card h3{font-size:14px}
+ .card-actions{gap:5px}
+ .action{font-size:10px;padding:8px 3px}
+}
+</style>
+</head>
+
+<body>
+<div class="topbar" data-i18n="top">Discover Sri Lanka with CEI Tours | Your journey begins here</div>
+
+<header>
+ <div class="container nav">
+  <a href="#" class="logo">CEI TOURS<small>A subsidiary of Central Expo International (PVT) Limited</small></a>
+  <nav class="navlinks" id="navlinks">
+   <a href="#home" data-i18n="home">Home</a>
+   <a href="#destinations" data-i18n="destinations">Destinations</a>
+   <a href="#tours" data-i18n="tours">Tour Packages</a>
+   <a href="#products" data-i18n="products">Products</a>
+   <a href="#about" data-i18n="about">About Us</a>
+   <a href="#contact" data-i18n="contact">Contact</a>
+  </nav>
+  <div class="header-actions">
+   <select id="language" aria-label="Choose language">
+    <option value="en">EN</option>
+    <option value="ar">العربية</option>
+    <option value="fr">FR</option>
+    <option value="de">DE</option>
+    <option value="it">IT</option>
+   </select>
+   <button class="header-btn" onclick="showBookings()" data-i18n="myBookings">My Bookings</button>
+   <button class="header-btn" onclick="showCartChoice()">🛒 <span data-i18n="myCart">My Cart</span> <span class="count" id="cartCount">0</span></button>
+   <button class="menu-btn" onclick="toggleMenu()" aria-label="Menu">☰</button>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="slide active">
+  <img src="https://images.unsplash.com/photo-1588598198321-9735fd5c9c9b?auto=format&fit=crop&w=1800&q=85" alt="Sri Lanka landscape">
+  <div class="hero-content">
+   <span class="eyebrow">WELCOME TO SRI LANKA</span>
+   <h1 data-i18n="hero1">Discover the Beauty of Sri Lanka</h1>
+   <p data-i18n="heroText1">Unforgettable journeys, extraordinary experiences and memories that last forever.</p>
+   <a href="#tours" class="primary-btn" data-i18n="explore">Explore Tours</a>
+  </div>
+ </div>
+ <div class="slide">
+  <img src="https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=1800&q=85" alt="Tropical beach">
+  <div class="hero-content">
+   <span class="eyebrow">LUXURY HOLIDAYS</span>
+   <h1 data-i18n="hero2">Your Dream Holiday Starts Here</h1>
+   <p data-i18n="heroText2">Enjoy beautiful beaches, wonderful hotels and personalised travel experiences.</p>
+   <a href="#tours" class="primary-btn" data-i18n="explore">Explore Tours</a>
+  </div>
+ </div>
+ <div class="slide">
+  <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1800&q=85" alt="Mountain adventure">
+  <div class="hero-content">
+   <span class="eyebrow">ADVENTURE AWAITS</span>
+   <h1 data-i18n="hero3">Explore. Experience. Enjoy.</h1>
+   <p data-i18n="heroText3">Discover the mountains, wildlife, heritage and culture of Sri Lanka.</p>
+   <a href="#destinations" class="primary-btn" data-i18n="explore">Explore Tours</a>
+  </div>
+ </div>
+ <div class="dots" id="dots"></div>
+ <div class="slider-controls">
+  <button onclick="changeSlide(-1)" aria-label="Previous slide">❮</button>
+  <button onclick="changeSlide(1)" aria-label="Next slide">❯</button>
+ </div>
+</section>
+
+<div class="container">
+ <div class="booking-strip">
+  <div><p data-i18n="plan">Plan Your Journey</p><span data-i18n="planText">Find your next unforgettable experience in Sri Lanka.</span></div>
+  <a href="#tours" class="primary-btn" style="background:#174b96;color:white" data-i18n="bookNow">Browse Packages</a>
+ </div>
+</div>
+
+<section class="section container" id="destinations">
+ <div class="section-heading"><h2 data-i18n="destTitle">Explore Sri Lanka</h2><p data-i18n="destText">Discover the island's most beautiful destinations.</p></div>
+ <div class="grid">
+  <article class="card"><img src="https://images.unsplash.com/photo-1588598198321-9735fd5c9c9b?auto=format&fit=crop&w=700&q=80" alt="Sigiriya"><div class="card-body"><h3>Sigiriya</h3></div></article>
+  <article class="card"><img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=700&q=80" alt="Ella"><div class="card-body"><h3>Ella</h3></div></article>
+  <article class="card"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=80" alt="Galle"><div class="card-body"><h3>Galle</h3></div></article>
+  <article class="card"><img src="https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=700&q=80" alt="Mirissa"><div class="card-body"><h3>Mirissa</h3></div></article>
+ </div>
+</section>
+
+<section class="section soft-section" id="tours">
+ <div class="container">
+  <div class="section-heading"><h2 data-i18n="tourTitle">Our Tour Packages</h2><p data-i18n="tourText">Choose your perfect Sri Lankan experience.</p></div>
+  <div class="grid" id="tourGrid"></div>
+ </div>
+</section>
+
+<section class="section container" id="products">
+ <div class="section-heading"><h2 data-i18n="productTitle">Sri Lankan Products</h2><p data-i18n="productText">Shop authentic products from Sri Lanka.</p></div>
+ <div class="grid" id="productGrid"></div>
+</section>
+
+<section class="section soft-section" id="about">
+ <div class="container">
+  <div class="section-heading"><h2 data-i18n="why">Why Travel With Us?</h2><p data-i18n="whyText">A better way to discover Sri Lanka.</p></div>
+  <div class="features">
+   <div class="feature">🛡️<strong data-i18n="trusted">Trusted Service</strong><span data-i18n="trustedText">Travel with confidence.</span></div>
+   <div class="feature">📅<strong data-i18n="instant">Instant Booking</strong><span data-i18n="instantText">Easy booking experience.</span></div>
+   <div class="feature">💳<strong data-i18n="payment">Online Payment</strong><span data-i18n="paymentText">Secure payment options.</span></div>
+   <div class="feature">🎧<strong data-i18n="support">Customer Support</strong><span data-i18n="supportText">We are here to help.</span></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer id="contact">
+ <div class="container">
+  <div class="footer-grid">
+   <div>
+    <h2>CEI TOURS</h2>
+    <p>A subsidiary of Central Expo International (PVT) Limited.</p>
+    <p data-i18n="footerAbout">Your trusted gateway to Sri Lanka.</p>
+    <div class="socials">
+     <a href="#" aria-label="Facebook">Facebook</a>
+     <a href="#" aria-label="Instagram">Instagram</a>
+     <a href="#" aria-label="TikTok">TikTok</a>
+     <a href="#" aria-label="YouTube">YouTube</a>
+    </div>
+   </div>
+   <div>
+    <h3 data-i18n="quick">Quick Links</h3>
+    <a href="#home" data-i18n="home">Home</a>
+    <a href="#destinations" data-i18n="destinations">Destinations</a>
+    <a href="#tours" data-i18n="tours">Tour Packages</a>
+    <a href="#products" data-i18n="products">Products</a>
+    <a href="#about" data-i18n="about">About Us</a>
+   </div>
+   <div>
+    <h3 data-i18n="customer">Customer Services</h3>
+    <a href="#" onclick="showBookings();return false" data-i18n="myBookings">My Bookings</a>
+    <a href="#" onclick="showCartChoice();return false" data-i18n="myCart">My Cart</a>
+    <a href="#" data-i18n="faq">FAQ</a>
+    <h3 style="margin-top:16px" data-i18n="policies">Policies</h3>
+    <a href="#" data-i18n="privacy">Privacy Policy</a>
+    <a href="#" data-i18n="terms">Terms & Conditions</a>
+    <a href="#" data-i18n="refund">Cancellation & Refund Policy</a>
+   </div>
+   <div>
+    <h3 data-i18n="offices">Our Offices</h3>
+    <div class="office">
+     <strong data-i18n="sriOffice">Sri Lanka Head Office</strong>
+     <p>Address and contact details to be confirmed.</p>
+    </div>
+    <div class="office">
+     <strong data-i18n="saudiOffice">Saudi Arabia Regional Office</strong>
+     <p>Address and contact details to be confirmed.</p>
+    </div>
+    <p>Email: Contact details to be confirmed.</p>
+   </div>
+  </div>
+  <div class="copyright">© 2026 CEI Tours. All Rights Reserved. | Central Expo International (PVT) Limited.</div>
+ </div>
+</footer>
+
+<div class="overlay" id="cartModal">
+ <div class="modal">
+  <div class="modal-head"><h2 data-i18n="chooseCart">Choose Your Cart</h2><button class="close" onclick="closeModal('cartModal')">✕</button></div>
+  <div class="cart-choice">
+   <button onclick="showCart('tour')">✈️<br><span data-i18n="tourCart">Tour Cart</span><br><span id="tourCount">0</span></button>
+   <button onclick="showCart('product')">🛍️<br><span data-i18n="productCart">Product Cart</span><br><span id="productCount">0</span></button>
+  </div>
+ </div>
+</div>
+
+<div class="overlay" id="itemsModal">
+ <div class="modal">
+  <div class="modal-head"><h2 id="cartTitle">Cart</h2><button class="close" onclick="closeModal('itemsModal')">✕</button></div>
+  <div id="cartItems"></div>
+  <button class="modal-button" onclick="checkoutNotice()" data-i18n="checkout">Proceed to Checkout</button>
+ </div>
+</div>
+
+<div class="overlay" id="bookingsModal">
+ <div class="modal">
+  <div class="modal-head"><h2 data-i18n="myBookings">My Bookings</h2><button class="close" onclick="closeModal('bookingsModal')">✕</button></div>
+  <p class="empty" data-i18n="loginNotice">Please sign in to view your bookings. Customer login will be connected in the next development step.</p>
+ </div>
+</div>
+
+<script>
+const translations = {
+en:{
+top:"Discover Sri Lanka with CEI Tours | Your journey begins here",home:"Home",destinations:"Destinations",tours:"Tour Packages",products:"Products",about:"About Us",contact:"Contact",myBookings:"My Bookings",myCart:"My Cart",
+hero1:"Discover the Beauty of Sri Lanka",hero2:"Your Dream Holiday Starts Here",hero3:"Explore. Experience. Enjoy.",heroText1:"Unforgettable journeys, extraordinary experiences and memories that last forever.",heroText2:"Enjoy beautiful beaches, wonderful hotels and personalised travel experiences.",heroText3:"Discover the mountains, wildlife, heritage and culture of Sri Lanka.",explore:"Explore Tours",plan:"Plan Your Journey",planText:"Find your next unforgettable experience in Sri Lanka.",bookNow:"Browse Packages",
+destTitle:"Explore Sri Lanka",destText:"Discover the island's most beautiful destinations.",tourTitle:"Our Tour Packages",tourText:"Choose your perfect Sri Lankan experience.",productTitle:"Sri Lankan Products",productText:"Shop authentic products from Sri Lanka.",why:"Why Travel With Us?",whyText:"A better way to discover Sri Lanka.",trusted:"Trusted Service",trustedText:"Travel with confidence.",instant:"Instant Booking",instantText:"Easy booking experience.",payment:"Online Payment",paymentText:"Secure payment options.",support:"Customer Support",supportText:"We are here to help.",footerAbout:"Your trusted gateway to Sri Lanka.",quick:"Quick Links",customer:"Customer Services",faq:"FAQ",policies:"Policies",privacy:"Privacy Policy",terms:"Terms & Conditions",refund:"Cancellation & Refund Policy",offices:"Our Offices",sriOffice:"Sri Lanka Head Office",saudiOffice:"Saudi Arabia Regional Office",chooseCart:"Choose Your Cart",tourCart:"Tour Cart",productCart:"Product Cart",checkout:"Proceed to Checkout",loginNotice:"Please sign in to view your bookings. Customer login will be connected in the next development step.",
+whatsapp:"WhatsApp Enquiry",share:"Share",add:"Add to Cart",seeMore:"See More",seeLess:"See Less",empty:"Your cart is empty.",added:"Added to cart.",shareMsg:"Share this item",checkoutMsg:"Secure checkout will be connected after payment setup."
+},
+ar:{
+top:"اكتشف سريلانكا مع CEI Tours | رحلتك تبدأ هنا",home:"الرئيسية",destinations:"الوجهات",tours:"الباقات السياحية",products:"المنتجات",about:"من نحن",contact:"اتصل بنا",myBookings:"حجوزاتي",myCart:"سلتي",
+hero1:"اكتشف جمال سريلانكا",hero2:"عطلة أحلامك تبدأ هنا",hero3:"استكشف واستمتع",heroText1:"رحلات لا تُنسى وتجارب استثنائية وذكريات تدوم.",heroText2:"استمتع بالشواطئ الجميلة والفنادق الرائعة.",heroText3:"اكتشف جبال سريلانكا وحياتها البرية وثقافتها.",explore:"اكتشف الرحلات",plan:"خطط لرحلتك",planText:"اكتشف تجربتك القادمة في سريلانكا.",bookNow:"تصفح الباقات",
+destTitle:"اكتشف سريلانكا",destText:"اكتشف أجمل وجهات الجزيرة.",tourTitle:"باقاتنا السياحية",tourText:"اختر تجربتك المثالية في سريلانكا.",productTitle:"منتجات سريلانكا",productText:"تسوق المنتجات السريلانكية الأصيلة.",why:"لماذا تسافر معنا؟",whyText:"طريقة أفضل لاكتشاف سريلانكا.",trusted:"خدمة موثوقة",trustedText:"سافر بثقة.",instant:"حجز فوري",instantText:"تجربة حجز سهلة.",payment:"الدفع عبر الإنترنت",paymentText:"خيارات دفع آمنة.",support:"دعم العملاء",supportText:"نحن هنا لمساعدتك.",footerAbout:"بوابتك الموثوقة إلى سريلانكا.",quick:"روابط سريعة",customer:"خدمات العملاء",faq:"الأسئلة الشائعة",policies:"السياسات",privacy:"سياسة الخصوصية",terms:"الشروط والأحكام",refund:"سياسة الإلغاء والاسترداد",offices:"مكاتبنا",sriOffice:"المكتب الرئيسي في سريلانكا",saudiOffice:"المكتب الإقليمي في السعودية",chooseCart:"اختر سلتك",tourCart:"سلة الرحلات",productCart:"سلة المنتجات",checkout:"متابعة الدفع",loginNotice:"يرجى تسجيل الدخول لعرض حجوزاتك. سيتم ربط حساب العميل في مرحلة التطوير التالية.",
+whatsapp:"استفسار واتساب",share:"مشاركة",add:"أضف إلى السلة",seeMore:"عرض المزيد",seeLess:"عرض أقل",empty:"سلتك فارغة.",added:"تمت الإضافة إلى السلة.",shareMsg:"مشاركة هذا العنصر",checkoutMsg:"سيتم ربط الدفع الآمن بعد إعداد بوابة الدفع."
+},
+fr:{
+top:"Découvrez le Sri Lanka avec CEI Tours | Votre voyage commence ici",home:"Accueil",destinations:"Destinations",tours:"Circuits",products:"Produits",about:"À propos",contact:"Contact",myBookings:"Mes réservations",myCart:"Mon panier",
+hero1:"Découvrez la beauté du Sri Lanka",hero2:"Vos vacances de rêve commencent ici",hero3:"Explorez. Vivez. Profitez.",heroText1:"Des voyages inoubliables et des expériences extraordinaires.",heroText2:"Profitez de plages magnifiques et d'hôtels merveilleux.",heroText3:"Découvrez les montagnes, la faune et la culture du Sri Lanka.",explore:"Découvrir les circuits",plan:"Planifiez votre voyage",planText:"Trouvez votre prochaine expérience au Sri Lanka.",bookNow:"Voir les circuits",
+destTitle:"Explorez le Sri Lanka",destText:"Découvrez les plus belles destinations de l'île.",tourTitle:"Nos circuits",tourText:"Choisissez votre expérience idéale.",productTitle:"Produits du Sri Lanka",productText:"Achetez des produits authentiques du Sri Lanka.",why:"Pourquoi voyager avec nous ?",whyText:"Une meilleure façon de découvrir le Sri Lanka.",trusted:"Service fiable",trustedText:"Voyagez en confiance.",instant:"Réservation instantanée",instantText:"Réservation facile.",payment:"Paiement en ligne",paymentText:"Options de paiement sécurisées.",support:"Service client",supportText:"Nous sommes là pour vous aider.",footerAbout:"Votre porte d'entrée vers le Sri Lanka.",quick:"Liens rapides",customer:"Services clients",faq:"FAQ",policies:"Politiques",privacy:"Confidentialité",terms:"Conditions générales",refund:"Annulation et remboursement",offices:"Nos bureaux",sriOffice:"Siège au Sri Lanka",saudiOffice:"Bureau régional en Arabie saoudite",chooseCart:"Choisissez votre panier",tourCart:"Panier de circuits",productCart:"Panier de produits",checkout:"Passer au paiement",loginNotice:"Connectez-vous pour consulter vos réservations. Le compte client sera connecté à l'étape suivante.",
+whatsapp:"Demande WhatsApp",share:"Partager",add:"Ajouter au panier",seeMore:"Voir plus",seeLess:"Voir moins",empty:"Votre panier est vide.",added:"Ajouté au panier.",shareMsg:"Partager cet article",checkoutMsg:"Le paiement sécurisé sera connecté après la configuration."
+},
+de:{
+top:"Entdecken Sie Sri Lanka mit CEI Tours | Ihre Reise beginnt hier",home:"Startseite",destinations:"Reiseziele",tours:"Reisepakete",products:"Produkte",about:"Über uns",contact:"Kontakt",myBookings:"Meine Buchungen",myCart:"Mein Warenkorb",
+hero1:"Entdecken Sie die Schönheit Sri Lankas",hero2:"Ihr Traumurlaub beginnt hier",hero3:"Entdecken. Erleben. Genießen.",heroText1:"Unvergessliche Reisen und außergewöhnliche Erlebnisse.",heroText2:"Genießen Sie wunderschöne Strände und herrliche Hotels.",heroText3:"Entdecken Sie Berge, Tierwelt und Kultur Sri Lankas.",explore:"Touren entdecken",plan:"Planen Sie Ihre Reise",planText:"Finden Sie Ihr nächstes Erlebnis in Sri Lanka.",bookNow:"Pakete ansehen",
+destTitle:"Sri Lanka entdecken",destText:"Entdecken Sie die schönsten Reiseziele der Insel.",tourTitle:"Unsere Reisepakete",tourText:"Wählen Sie Ihr perfektes Sri-Lanka-Erlebnis.",productTitle:"Produkte aus Sri Lanka",productText:"Kaufen Sie authentische Produkte aus Sri Lanka.",why:"Warum mit uns reisen?",whyText:"Eine bessere Art, Sri Lanka zu entdecken.",trusted:"Vertrauenswürdiger Service",trustedText:"Reisen Sie mit Vertrauen.",instant:"Sofortbuchung",instantText:"Einfache Buchung.",payment:"Online-Zahlung",paymentText:"Sichere Zahlungsoptionen.",support:"Kundenservice",supportText:"Wir helfen Ihnen gerne.",footerAbout:"Ihr zuverlässiger Zugang zu Sri Lanka.",quick:"Direktlinks",customer:"Kundenservice",faq:"FAQ",policies:"Richtlinien",privacy:"Datenschutz",terms:"Allgemeine Geschäftsbedingungen",refund:"Stornierung und Rückerstattung",offices:"Unsere Büros",sriOffice:"Hauptsitz Sri Lanka",saudiOffice:"Regionalbüro Saudi-Arabien",chooseCart:"Warenkorb auswählen",tourCart:"Tour-Warenkorb",productCart:"Produkt-Warenkorb",checkout:"Weiter zur Kasse",loginNotice:"Bitte melden Sie sich an, um Ihre Buchungen zu sehen. Das Kundenkonto wird im nächsten Schritt verbunden.",
+whatsapp:"WhatsApp-Anfrage",share:"Teilen",add:"In den Warenkorb",seeMore:"Mehr anzeigen",seeLess:"Weniger anzeigen",empty:"Ihr Warenkorb ist leer.",added:"Zum Warenkorb hinzugefügt.",shareMsg:"Diesen Artikel teilen",checkoutMsg:"Sicheres Bezahlen wird nach der Einrichtung verbunden."
+},
+it:{
+top:"Scopri lo Sri Lanka con CEI Tours | Il tuo viaggio inizia qui",home:"Home",destinations:"Destinazioni",tours:"Pacchetti turistici",products:"Prodotti",about:"Chi siamo",contact:"Contatti",myBookings:"Le mie prenotazioni",myCart:"Il mio carrello",
+hero1:"Scopri la bellezza dello Sri Lanka",hero2:"La vacanza dei tuoi sogni inizia qui",hero3:"Esplora. Vivi. Divertiti.",heroText1:"Viaggi indimenticabili ed esperienze straordinarie.",heroText2:"Goditi spiagge meravigliose e hotel fantastici.",heroText3:"Scopri montagne, fauna e cultura dello Sri Lanka.",explore:"Scopri i tour",plan:"Pianifica il tuo viaggio",planText:"Trova la tua prossima esperienza in Sri Lanka.",bookNow:"Scopri i pacchetti",
+destTitle:"Esplora lo Sri Lanka",destText:"Scopri le destinazioni più belle dell'isola.",tourTitle:"I nostri pacchetti",tourText:"Scegli la tua esperienza ideale.",productTitle:"Prodotti dello Sri Lanka",productText:"Acquista prodotti autentici dello Sri Lanka.",why:"Perché viaggiare con noi?",whyText:"Un modo migliore per scoprire lo Sri Lanka.",trusted:"Servizio affidabile",trustedText:"Viaggia in tranquillità.",instant:"Prenotazione immediata",instantText:"Prenotazione semplice.",payment:"Pagamento online",paymentText:"Opzioni di pagamento sicure.",support:"Assistenza clienti",supportText:"Siamo qui per aiutarti.",footerAbout:"La tua porta d'accesso allo Sri Lanka.",quick:"Link rapidi",customer:"Servizio clienti",faq:"FAQ",policies:"Politiche",privacy:"Privacy",terms:"Termini e condizioni",refund:"Politica di cancellazione e rimborso",offices:"I nostri uffici",sriOffice:"Sede principale Sri Lanka",saudiOffice:"Ufficio regionale Arabia Saudita",chooseCart:"Scegli il carrello",tourCart:"Carrello tour",productCart:"Carrello prodotti",checkout:"Procedi al pagamento",loginNotice:"Accedi per visualizzare le prenotazioni. L'account cliente sarà collegato nella prossima fase.",
+whatsapp:"Richiesta WhatsApp",share:"Condividi",add:"Aggiungi al carrello",seeMore:"Leggi di più",seeLess:"Mostra meno",empty:"Il carrello è vuoto.",added:"Aggiunto al carrello.",shareMsg:"Condividi questo articolo",checkoutMsg:"Il pagamento sicuro sarà collegato dopo la configurazione."
+}
+};
+
+const tours=[
+ {id:"t1",name:"Sigiriya Heritage Tour",desc:"Explore the ancient kingdom of Sri Lanka, discover its fascinating history and enjoy breathtaking views from the iconic Sigiriya Rock Fortress.",price:85,img:"https://images.unsplash.com/photo-1588598198321-9735fd5c9c9b?auto=format&fit=crop&w=700&q=80"},
+ {id:"t2",name:"Ella Adventure Tour",desc:"Experience the scenic mountain town of Ella, beautiful waterfalls, tea plantations and unforgettable train journeys.",price:110,img:"https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=700&q=80"},
+ {id:"t3",name:"Wildlife Safari",desc:"Discover Sri Lanka's wildlife and natural beauty on an exciting safari experience with a local guide.",price:95,img:"https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=700&q=80"},
+ {id:"t4",name:"Beach Holiday",desc:"Relax on tropical beaches, enjoy the Indian Ocean and experience the warmth of Sri Lankan hospitality.",price:130,img:"https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=700&q=80"}
+];
+const products=[
+ {id:"p1",name:"Premium Ceylon Tea",sku:"CEI-TEA-001",desc:"Experience the authentic taste of premium Ceylon tea, carefully selected from Sri Lanka's finest tea-growing regions.",price:15,img:"https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=700&q=80"},
+ {id:"p2",name:"Ceylon Cinnamon",sku:"CEI-SPC-001",desc:"Discover authentic Sri Lankan cinnamon, valued for its delicate aroma and distinctive flavour.",price:12,img:"https://images.unsplash.com/photo-1603905179139-d1e8a10e2f2d?auto=format&fit=crop&w=700&q=80"},
+ {id:"p3",name:"Sri Lankan Handicraft",sku:"CEI-HND-001",desc:"Beautiful traditional handicrafts made with local craftsmanship and cultural inspiration.",price:25,img:"https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=700&q=80"},
+ {id:"p4",name:"Traditional Souvenir",sku:"CEI-SOU-001",desc:"Take home a special reminder of Sri Lanka with a carefully selected traditional souvenir.",price:18,img:"https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=700&q=80"}
+];
+
+let tourCart=[],productCart=[],currentSlide=0;
+let lang="en";
+const t=key=>translations[lang][key]||translations.en[key]||key;
+
+function renderCards(){
+ document.getElementById("tourGrid").innerHTML=tours.map(x=>cardHTML(x,"tour")).join("");
+ document.getElementById("productGrid").innerHTML=products.map(x=>cardHTML(x,"product")).join("");
+}
+function cardHTML(x,type){
+ return `<article class="card">
+ <img src="${x.img}" alt="${x.name}" loading="lazy">
+ <div class="card-body">
+ <h3>${x.name}</h3>
+ <p class="description" id="desc-${x.id}">${x.desc}</p>
+ <button class="see-more" onclick="toggleDescription('${x.id}',this)">${t("seeMore")}</button>
+ <p class="price">USD ${x.price.toFixed(2)}</p>
+ <div class="card-actions">
+ <button class="action" onclick="whatsapp('${x.id}','${type}')">${t("whatsapp")}</button>
+ <button class="action" onclick="shareItem('${x.id}','${type}')">${t("share")}</button>
+ <button class="action add" onclick="addToCart('${x.id}','${type}')">${t("add")}</button>
+ </div></div></article>`;
+}
+function toggleDescription(id,button){
+ const p=document.getElementById("desc-"+id);
+ p.classList.toggle("expanded");
+ button.textContent=p.classList.contains("expanded")?t("seeLess"):t("seeMore");
+}
+function findItem(id,type){return (type==="tour"?tours:products).find(x=>x.id===id)}
+function addToCart(id,type){
+ const item=findItem(id,type);
+ const cart=type==="tour"?tourCart:productCart;
+ const existing=cart.find(x=>x.id===id);
+ if(existing)existing.qty++;else cart.push({...item,qty:1});
+ updateCount();
+ alert(t("added"));
+}
+function updateCount(){
+ const total=tourCart.reduce((s,x)=>s+x.qty,0)+productCart.reduce((s,x)=>s+x.qty,0);
+ document.getElementById("cartCount").textContent=total;
+ document.getElementById("tourCount").textContent=tourCart.reduce((s,x)=>s+x.qty,0);
+ document.getElementById("productCount").textContent=productCart.reduce((s,x)=>s+x.qty,0);
+}
+function showCartChoice(){openModal("cartModal")}
+function showCart(type){
+ closeModal("cartModal");
+ const cart=type==="tour"?tourCart:productCart;
+ document.getElementById("cartTitle").textContent=type==="tour"?t("tourCart"):t("productCart");
+ const area=document.getElementById("cartItems");
+ if(!cart.length){area.innerHTML=`<div class="empty">${t("empty")}</div>`}
+ else{
+  let total=0;
+  area.innerHTML=cart.map((x,i)=>{
+   total+=x.price*x.qty;
+   return `<div class="cart-line"><span>${x.name}<br>USD ${x.price.toFixed(2)} × ${x.qty}</span><span><button onclick="changeQty('${type}',${i},-1)">−</button> <button onclick="changeQty('${type}',${i},1)">+</button> <button onclick="removeItem('${type}',${i})">✕</button></span></div>`;
+  }).join("")+`<p style="text-align:right;font-weight:bold;padding-top:15px">Total: USD ${total.toFixed(2)}</p>`;
+ }
+ openModal("itemsModal");
+}
+function changeQty(type,i,delta){
+ const cart=type==="tour"?tourCart:productCart;
+ cart[i].qty+=delta;
+ if(cart[i].qty<=0)cart.splice(i,1);
+ updateCount();showCart(type);
+}
+function removeItem(type,i){
+ (type==="tour"?tourCart:productCart).splice(i,1);
+ updateCount();showCart(type);
+}
+function checkoutNotice(){alert(t("checkoutMsg"))}
+function whatsapp(id,type){
+ const x=findItem(id,type);
+ const text=`Hello CEI Tours, I would like to enquire about ${x.name}${x.sku?" (SKU: "+x.sku+")":""}.`;
+ window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+}
+function shareItem(id,type){
+ const x=findItem(id,type);
+ const data={title:x.name,text:t("shareMsg")+": "+x.name,url:location.href+"#"+(type==="tour"?"tours":"products")};
+ if(navigator.share)navigator.share(data).catch(()=>{});
+ else if(navigator.clipboard)navigator.clipboard.writeText(data.text+" "+data.url).then(()=>alert("Link copied."));
+ else prompt("Copy this link",data.url);
+}
+function showBookings(){openModal("bookingsModal")}
+function openModal(id){document.getElementById(id).classList.add("show")}
+function closeModal(id){document.getElementById(id).classList.remove("show")}
+function toggleMenu(){document.getElementById("navlinks").classList.toggle("open")}
+function changeSlide(n){
+ const slides=[...document.querySelectorAll(".slide")];
+ slides[currentSlide].classList.remove("active");
+ currentSlide=(currentSlide+n+slides.length)%slides.length;
+ slides[currentSlide].classList.add("active");
+ updateDots();
+}
+function updateDots(){
+ document.querySelectorAll(".dot").forEach((d,i)=>d.classList.toggle("active",i===currentSlide));
+}
+function applyLanguage(code){
+ lang=code;
+ document.documentElement.lang=code;
+ document.documentElement.dir=code==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const key=el.dataset.i18n;
+  if(t(key))el.textContent=t(key);
+ });
+ renderCards();
+}
+document.getElementById("language").addEventListener("change",e=>applyLanguage(e.target.value));
+const dots=document.getElementById("dots");
+for(let i=0;i<3;i++){
+ const b=document.createElement("button");
+ b.className="dot"+(i===0?" active":"");
+ b.setAttribute("aria-label","Go to slide "+(i+1));
+ b.onclick=()=>{changeSlide(i-currentSlide)};
+ dots.appendChild(b);
+}
+renderCards();
+setInterval(()=>changeSlide(1),5000);
+updateCount();
+</script>
+</body>
+</html>
